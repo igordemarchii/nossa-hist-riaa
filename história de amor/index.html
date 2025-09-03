@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Nossa História de Amor</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3, #fad0c4);
+      color: #fff;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    h1 {
+      margin-top: 20px;
+      font-size: 2.8em;
+      color: #fff;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.4);
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    img {
+      max-width: 100%;
+      border-radius: 15px;
+      margin: 15px 0;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.4);
+    }
+    p {
+      font-size: 1.2em;
+      line-height: 1.6em;
+      color: #fff;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+    }
+    /* Botão */
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 1.1em;
+      background: #ff4d6d;
+      color: #fff;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+    }
+    .btn:hover {
+      background: #e63950;
+      transform: scale(1.05);
+    }
+    /* Corações caindo */
+    .heart {
+      position: fixed;
+      top: -10px;
+      font-size: 20px;
+      color: red;
+      animation: fall linear infinite;
+      opacity: 0.8;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(100vh);
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>💖 Nossa História de Amor 💖
+            Igor e Helena</h1>
+  <div class="container">
+    <p>
+      Eu não sei explicar, só sei sentir…  
+      Desde que você chegou, minha vida virou poesia.  
+      Você trouxe calma pros meus dias e coragem pros meus sonhos.  
+    </p>
+
+    <p>
+      Amar você é como ouvir aquela música que nunca enjoa,  
+      é viver um refrão que sempre quero cantar.  
+      E se algum dia a vida nos testar, eu vou lembrar:  
+      o nosso amor é maior do que qualquer dificuldade.  
+    </p>
+
+    <p>
+      Eu prometo te cuidar, ser teu parceiro de vida,  
+      estar contigo em cada sorriso e em cada lágrima,  
+      e transformar nossa história no mais bonito sertanejo de amor.  
+    </p>
+
+    <p>
+      Eu te amo hoje, amanhã e em todos os dias que ainda vamos viver. ❤  
+    </p>
+
+    <!-- Galeria de fotos -->
+    <img id="foto" src="foto1.jpg" alt="Foto especial">
+    <p id="legenda">Esse foi um dos nossos primeiros momentos juntos.</p>
+    <button class="btn" onclick="trocarFoto()">➡ Próxima Foto</button>
+  </div>
+
+  <!-- Música de fundo -->
+  <audio autoplay loop>
+    <source src="musica.mp3" type="audio/mpeg">
+    Seu navegador não suporta áudio.
+  </audio>
+
+  <script>
+    // Galeria simples
+    const fotos = [
+      {src: "foto1.jpg", legenda: "Esse foi um dos nossos primeiros momentos juntos."},
+      {src: "foto2.jpg", legenda: "Mais um capítulo lindo da nossa história."},
+      {src: "foto3.jpg", legenda: "Um dia que ficou marcado pra sempre."}
+    ];
+    let index = 0;
+    function trocarFoto() {
+      index = (index + 1) % fotos.length;
+      document.getElementById("foto").src = fotos[index].src;
+      document.getElementById("legenda").innerText = fotos[index].legenda;
+    }
+
+    // Corações caindo
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = ["❤","💖","💕","💓"][Math.floor(Math.random()*4)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+      heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+    setInterval(createHeart, 400);
+  </script>
+</body>
+</html>
